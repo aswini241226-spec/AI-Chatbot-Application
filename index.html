@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova AI — Chat Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">✦</div><span>Nova AI</span></div>
+      <button class="new-chat" id="newChatBtn">＋ <span>New conversation</span></button>
+      <div class="sidebar-note">
+        <span class="note-icon">✧</span>
+        <p>Your thoughtful AI companion for learning, creating, and exploring.</p>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div><span>AI assistant</span>
+      </div>
+    </aside>
+
+    <section class="chat-panel">
+      <header class="topbar">
+        <div><div class="eyebrow">YOUR AI WORKSPACE</div><h1>Chat assistant</h1></div>
+        <div class="online"><span></span> Ready to help</div>
+      </header>
+
+      <div class="messages" id="messages" aria-live="polite">
+        <div class="welcome" id="welcome">
+          <div class="welcome-symbol">✦</div>
+          <p class="welcome-kicker">HELLO, THERE</p>
+          <h2>What would you like<br>to explore today?</h2>
+          <p class="welcome-copy">Ask a question, learn something new, or work through an idea. I’m here to help.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Explain artificial intelligence in simple words."><span>✧</span> Explain AI simply</button>
+            <button class="suggestion" data-prompt="Give me a beginner-friendly Python practice plan."><span>⌘</span> Learn Python</button>
+            <button class="suggestion" data-prompt="Help me brainstorm a creative project idea."><span>✎</span> Brainstorm an idea</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="composer-wrap">
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" maxlength="4000" placeholder="Message Nova AI..." aria-label="Your message"></textarea>
+          <button class="send-btn" id="sendBtn" type="submit" aria-label="Send message">↑</button>
+        </form>
+        <div class="composer-foot"><span>Enter to send · Shift + Enter for a new line</span><span>AI can make mistakes. Verify important information.</span></div>
+      </div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
